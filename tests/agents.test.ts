@@ -109,8 +109,8 @@ describe("c-refactor-techniques skill wiring", () => {
   });
 
   test("the force-read context points at the real SKILL.md and lands in the prompt", () => {
-    // The SDK skills/plugins options are inert under the pinned SDK build, so
-    // the prompt-embedded absolute path IS the injection mechanism: it must
+    // Plugin/skill discovery does not guarantee the model reads the skill, so
+    // the prompt-embedded absolute path is the force-read mechanism: it must
     // name the exact on-disk file, mirror the workflow-spec wording, and be
     // carried by refactorPrompt.
     const context = cRefactorSkillContext();

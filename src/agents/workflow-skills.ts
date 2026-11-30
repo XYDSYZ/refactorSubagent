@@ -30,12 +30,12 @@ file cannot be read, report that path as a blocker instead of searching for anot
 }
 
 /**
- * Force-read context for the C refactoring techniques skill. The SDK's
- * `skills`/`plugins` options proved inert under the pinned SDK build (a live
- * probe saw zero skills, including the production workflow-spec ones), so —
- * exactly like the test-writer's workflow-spec guidance — the refactor
- * session receives the SKILL.md absolute path in its prompt and must read
- * that exact file.
+ * Force-read context for the C refactoring techniques skill. Plugin and skill
+ * discovery alone does not guarantee the model reads the technique documents
+ * before editing, so — exactly like the test-writer's workflow-spec guidance —
+ * the refactor session receives the SKILL.md absolute path in its prompt and
+ * must read that exact file. (Visibility of the skill itself still requires
+ * "Skill" in the SDK `tools` list; see sdkToolsOf.)
  */
 export function cRefactorSkillContext(): string {
   const entry = join(C_REFACTOR_PLUGIN_DIR, "skills", "c-refactor-techniques", "SKILL.md").split("\\").join("/");

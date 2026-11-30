@@ -24,9 +24,10 @@ export const REFACTOR_AGENT_TOOLS = [
 ] as const;
 
 /**
- * Techniques skill (c-refactor plugin) visible to this session. Host-loaded
- * and user-invocable:false — the model reads the topic documents as guidance,
- * it cannot invoke the skill as a tool. Knowledge only; no extra capability.
+ * Techniques skill (c-refactor plugin) enabled for this session. Host-loaded
+ * with user-invocable:false — hidden from the user's slash-command menu, but
+ * still model-invocable through the Skill tool. Knowledge only; no extra
+ * capability.
  */
 export const REFACTOR_SKILLS = ["c-refactor:c-refactor-techniques"] as const;
 
